@@ -41,6 +41,7 @@ console.log(lables);
 // spread syntax
 const item = {a:1, b:2};
 {...item}   // {a:1, b:2}
+
 {...item, b:3}  // {a:1, b:2, b:3} -> {a:1, b:3}
 
 
