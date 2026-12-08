@@ -36,3 +36,15 @@ const lables: string[] = drinks.map(
   (drink) => `${drink.name} ${drink.price}원`,
 );
 console.log(lables);
+
+
+// spread syntax
+const item = {a:1, b:2};
+{...item}   // {a:1, b:2}
+{...item, b:3}  // {a:1, b:2, b:3} -> {a:1, b:3}
+
+
+// reduce 문법
+const scores = [10, 20, 30];
+
+const scoreSum = scores.reduce((sum, score) => sum + score, 0);
