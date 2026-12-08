@@ -1,6 +1,88 @@
+// // useState: 값이 변경되면 화면을 부분 갱신하는 "상태" 변수를 만드는 함수
+// // Hook: React 프로세스 중간 가로채기하는 기능  use____
+// import { useState } from "react";
+
+// export default function App() {
+//   // useState 문법
+//   // const [변수, 변수를 변경하는 함수명] = useState(초기값);
+//   const [count, setCount] = useState(0); // 선언 또는 정의
+//   return (
+//     <div className="m-3">
+//       {/* 현재 count 값 표시 */}
+//       <h1>카운트 : {count}</h1>
+//       {/* 버튼 클릭하면 setCount 함수로 count 변수를 +1 => hook => 화면은 부분 갱신 */}
+//       <button
+//         className="rounded border px-3 py-1 hover:bg-blue-500"
+//         onClick={() => setCount(count + 1)}
+//       >
+//         {" "}
+//         +1 증가{" "}
+//       </button>
+//       <button
+//         className="rounded border px-3 py-1 hover:bg-red-500"
+//         onClick={() => setCount(count - 1)}
+//       >
+//         {" "}
+//         -1 감소
+//       </button>
+//     </div>
+//   );
+// }
+
+//---------------------------------------------------------------------------------------------------
+// // 컴포넌트: 반복되는 로직, 재사용 가능한 용도(대문자로 시작)
+// function Menu() {
+//   return (
+//     <div>
+//       <h2>아메리카노</h2>
+//       <p>3,000원</p>
+//     </div>
+//   );
+// }
+
+// // App 컴포넌트
+// export default function App() {
+//   return (
+//     <div>
+//       <Menu />
+//       <Menu />
+//       <Menu />
+//     </div>
+//   );
+// }
+
+//메뉴 데이터 가져오기
+import { menus } from "./data";
+//메뉴 카드 컴포넌트
 import MenuCard from "./MenuCard";
+//타입 가져오기
+import type { CartItem, Menu } from "./types";
+// Hook 가져오기
+import { useState } from "react";
 
 function App() {
+  // 장바구니 상태 (처음에 빈 배열)
+  // const [T변수, setMethod] useState<T>(초기값);
+  const [cart, setCart] = useState<CartItem[]>([]);
+
+  // MenuCard의 onAdd  함수(이벤트) 호출되면 자동으로 호출할 함수
+  // 메뉴 담기: 이전에 담긴 메뉴가 있으면 수량을 +1, 없으면 새로 추가
+  function addMenu(menu: Menu) {
+    setCart((prev) => {
+      // 이전에 담긴 메뉴가 있는지 확인
+      const exists = prev.some((item) => item.menu.id === menu.id);
+      if (exists) {
+        return prev.map((item) =>
+          item.menu.id === menu.id
+            ? { ...item, quantity: item.quantity + 1 }
+            : item,
+        );
+      }
+      // 처음 담은 메뉴
+      return [...prev, { menu, quantity: 1 }];
+    });
+  }
+
   return (
     <main>
       <div className="min-h-screen bg-stone-100 text-stone-800">
@@ -21,7 +103,9 @@ function App() {
             {/* 메뉴 카드 목록: 작은 화면 1열, sm(640px~) 2열 */}
             <section className="grid gap-4 sm:grid-cols-2">
               {/* 메뉴 카드 1장 */}
-              <MenuCard />
+              {menus.map((menu) => (
+                <MenuCard key={menu.id} menu={menu} onAdd={addMenu} />
+              ))}
             </section>
           </div>
 
