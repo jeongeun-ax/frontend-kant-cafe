@@ -63,7 +63,7 @@ import MenuCard from "./components/MenuCard";
 import type { Menu } from "./lib/cafetypes";
 // 커스텀 훅
 import { useCart } from "./hooks/useCart";
-import { menus } from "./data/menus";
+// import { menus } from "./data/menus";
 import { CustomerInfo } from "./components/CustomerInfo";
 
 // // 아래 KANT-CART 대문자로 쓰는 이유? 변하지 않는 상수다 라는 뜻
@@ -181,7 +181,15 @@ function App() {
         const data: Menu[] = await res.json();
         setRemoteMenus(data);
       } catch (e) {
-        setRemoteMenus(menus);
+        // 파이썬 서버에서 로딩 실패 했을 경우 public 폴더에 있는 JSON 로딩
+        // public 폴더 빌드 시, 그대로 배포
+        // /public/menus.json /menus.json
+        const localDB = await fetch("/menus.json", { cache: "no-store" });
+        // JSON 문자열을 객체 배열로 변환
+        const localData: Menu[] = await localDB.json();
+        setRemoteMenus(localData);
+
+        //setRemoteMenus(menus);
 
         // 오류 메시지 출력
         setError(e instanceof Error ? e.message : "알 수 없는 오류");

@@ -1,5 +1,6 @@
 // 메뉴 카드 컴포넌트 (Component)
-import type { Menu } from "./types";
+
+import type { Menu } from "../lib/cafetypes";
 
 // 이 컴포넌트가 받는 props 정의
 type Props = {

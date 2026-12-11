@@ -1,0 +1,5 @@
+[
+  { "id": 1, "name": "카라멜마끼야또", "price": 8000, "category": "coffee" },
+  { "id": 2, "name": "카페라떼", "price": 4500, "category": "coffee" },
+  { "id": 3, "name": "레몬티", "price": 4000, "category": "tea" }
+]
